@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowBoard | Task Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Project workspace</p>
+          <h1>FlowBoard</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search" aria-label="Search tasks">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search tasks" />
+          </label>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.41 1.41M7.05 16.95l-1.41 1.41m12.72 0-1.41-1.41M7.05 7.05 5.64 5.64" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace-summary" aria-label="Board summary">
+        <div>
+          <span id="totalCount">0</span>
+          <p>Total tasks</p>
+        </div>
+        <div>
+          <span id="progressCount">0</span>
+          <p>In progress</p>
+        </div>
+        <div>
+          <span id="doneCount">0</span>
+          <p>Completed</p>
+        </div>
+        <div>
+          <span id="overdueCount">0</span>
+          <p>Overdue</p>
+        </div>
+      </section>
+
+      <main class="board" id="board" aria-label="Task board"></main>
+    </div>
+
+    <dialog class="task-dialog" id="taskDialog">
+      <form method="dialog" id="taskForm">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Task details</p>
+            <h2 id="dialogTitle">Add task</h2>
+          </div>
+          <button class="icon-button ghost" value="cancel" type="submit" aria-label="Close dialog" title="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <input id="taskId" type="hidden" />
+        <input id="taskColumn" type="hidden" />
+
+        <label>
+          Title
+          <input id="taskTitle" name="title" maxlength="80" required placeholder="Design onboarding screen" />
+        </label>
+
+        <label>
+          Description
+          <textarea id="taskDescription" name="description" rows="4" maxlength="220" placeholder="Add acceptance notes, context, or next steps"></textarea>
+        </label>
+
+        <div class="field-grid">
+          <label>
+            Priority
+            <select id="taskPriority" name="priority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label>
+            Due date
+            <input id="taskDue" name="due" type="date" />
+          </label>
+        </div>
+
+        <label>
+          Owner
+          <input id="taskOwner" name="owner" maxlength="40" placeholder="Ava" />
+        </label>
+
+        <div class="dialog-actions">
+          <button class="text-button danger" id="deleteTaskButton" type="button">Delete</button>
+          <div>
+            <button class="text-button secondary" value="cancel" type="submit">Cancel</button>
+            <button class="text-button primary" id="saveTaskButton" type="submit">Save task</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
